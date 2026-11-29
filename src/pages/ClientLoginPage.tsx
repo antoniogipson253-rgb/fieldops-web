@@ -33,7 +33,7 @@ export default function ClientLoginPage() {
   if (sent) {
     return (
       <AuthShell title="Check your email" center>
-        <div className="fo-auth-badge" aria-hidden="true" style={{ backgroundColor: 'rgba(249, 115, 22, 0.12)', border: '2px solid #F97316', color: '#F97316' }}>
+        <div className="fo-auth-badge" aria-hidden="true" style={{ backgroundColor: 'rgba(255, 106, 0, 0.12)', border: '2px solid #FF6A00', color: '#FF6A00' }}>
           <Icon name="mail" size={24} strokeWidth={2} />
         </div>
         <p style={{ margin: '0 0 24px 0', fontSize: 14, color: '#C7CDD6', lineHeight: 1.6 }}>
@@ -43,7 +43,7 @@ export default function ClientLoginPage() {
           type="button"
           className="fo-auth-btn"
           onClick={() => { setSent(false); setEmail(''); setError(null); }}
-          style={{ backgroundColor: 'transparent', border: '1px solid #2A3445', color: '#F9FAFB' }}
+          style={{ backgroundColor: 'transparent', border: '1px solid #333333', color: '#F9FAFB' }}
         >
           Use a different email
         </button>

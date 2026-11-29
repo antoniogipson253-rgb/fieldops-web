@@ -34,10 +34,10 @@ function describeError(e: any): string {
 }
 
 const overlay: React.CSSProperties = { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 };
-const box: React.CSSProperties = { backgroundColor: '#111827', border: '1px solid #374151', borderRadius: 14, padding: 24, width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto', color: '#FFFFFF' };
-const input: React.CSSProperties = { flex: 1, padding: '8px 12px', backgroundColor: '#0A0F1E', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 13, minWidth: 0 };
+const box: React.CSSProperties = { backgroundColor: '#161616', border: '1px solid #374151', borderRadius: 14, padding: 24, width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto', color: '#FFFFFF' };
+const input: React.CSSProperties = { flex: 1, padding: '8px 12px', backgroundColor: '#0D0D0D', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 13, minWidth: 0 };
 const smallBtn: React.CSSProperties = { padding: '6px 10px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 6, color: '#9CA3AF', fontSize: 12, cursor: 'pointer' };
-const primaryBtn: React.CSSProperties = { padding: '10px 18px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' };
+const primaryBtn: React.CSSProperties = { padding: '10px 18px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' };
 const ghostBtn: React.CSSProperties = { padding: '10px 18px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 10, color: '#9CA3AF', fontSize: 14, cursor: 'pointer' };
 
 export function FolderChecklistEditor({ folder, onClose, onSaved }: { folder: Folder; onClose: () => void; onSaved: () => void }) {
@@ -148,7 +148,7 @@ export function FolderChecklistEditor({ folder, onClose, onSaved }: { folder: Fo
         </div>
 
         {loading ? (
-          <div style={{ color: '#F97316', fontSize: 13 }}>Loading...</div>
+          <div style={{ color: '#FF6A00', fontSize: 13 }}>Loading...</div>
         ) : loadError ? (
           <div role="alert" style={{ color: '#FCA5A5', fontSize: 13 }}>{loadError}</div>
         ) : done ? (
@@ -162,7 +162,7 @@ export function FolderChecklistEditor({ folder, onClose, onSaved }: { folder: Fo
         ) : (
           <>
             {!folder.checklist_managed && (
-              <div style={{ padding: 12, backgroundColor: '#1F293780', border: '1px solid #374151', borderRadius: 10, fontSize: 12, color: '#D1D5DB', marginBottom: 14 }}>
+              <div style={{ padding: 12, backgroundColor: '#29292980', border: '1px solid #374151', borderRadius: 10, fontSize: 12, color: '#D1D5DB', marginBottom: 14 }}>
                 This folder does not have a shared checklist yet. The list below starts from the items its tasks already use. When you save, tasks with a different checklist are changed to match it. Ticks are kept where an item name matches exactly.
               </div>
             )}
@@ -185,7 +185,7 @@ export function FolderChecklistEditor({ folder, onClose, onSaved }: { folder: Fo
             ) : (
               <div style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
                 <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addItem()} maxLength={MAX_LEN} placeholder="Add an item..." aria-label="New item" style={input} />
-                <button onClick={addItem} disabled={!draft.trim()} style={{ ...smallBtn, color: '#F97316', borderColor: '#F97316', opacity: draft.trim() ? 1 : 0.5 }}>Add</button>
+                <button onClick={addItem} disabled={!draft.trim()} style={{ ...smallBtn, color: '#FF6A00', borderColor: '#FF6A00', opacity: draft.trim() ? 1 : 0.5 }}>Add</button>
               </div>
             )}
             <div style={{ fontSize: 12, color: '#6B7280', marginBottom: 14 }}>{rows.length} of {MAX_ITEMS} items</div>

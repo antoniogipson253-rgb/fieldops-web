@@ -9,7 +9,7 @@ interface Props {
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', backgroundColor: '#1F2937',
+  width: '100%', padding: '10px 14px', backgroundColor: '#292929',
   border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF',
   fontSize: 14, outline: 'none', boxSizing: 'border-box',
 };
@@ -21,13 +21,13 @@ const modalOverlay: React.CSSProperties = {
 };
 
 const modalBox: React.CSSProperties = {
-  backgroundColor: '#111827', borderRadius: 16, padding: 32,
-  width: '100%', maxWidth: 480, border: '1px solid #1F2937',
+  backgroundColor: '#161616', borderRadius: 16, padding: 32,
+  width: '100%', maxWidth: 480, border: '1px solid #292929',
   maxHeight: '85vh', overflowY: 'auto',
 };
 
 const statusColors: Record<string, string> = {
-  pending: '#F97316',
+  pending: '#FF6A00',
   approved: '#22C55E',
   rejected: '#EF4444',
 };
@@ -72,7 +72,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
   const spent = (expenses ?? []).filter((e: any) => e.status === 'approved').reduce((s: number, e: any) => s + (e.amount ?? 0), 0);
   const remaining = totalBudget - spent;
   const pct = totalBudget > 0 ? Math.round((spent / totalBudget) * 100) : 0;
-  const progressColor = pct >= 80 ? '#EF4444' : pct >= 50 ? '#F97316' : '#22C55E';
+  const progressColor = pct >= 80 ? '#EF4444' : pct >= 50 ? '#FF6A00' : '#22C55E';
   const filtered = (expenses ?? []).filter((e: any) => filterStatus === 'all' || e.status === filterStatus);
 
   async function handleSetBudget() {
@@ -125,22 +125,22 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
   return (
     <div style={{ color: '#FFFFFF' }}>
       {/* Budget Overview */}
-      <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', padding: 24, marginBottom: 24 }}>
+      <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', padding: 24, marginBottom: 24 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
           <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Budget Overview</h3>
           {isAdmin && (
-            <button onClick={() => { setBudgetInput(String(totalBudget || '')); setShowSetBudget(!showSetBudget); }} style={{ padding: '8px 16px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            <button onClick={() => { setBudgetInput(String(totalBudget || '')); setShowSetBudget(!showSetBudget); }} style={{ padding: '8px 16px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
               Set Budget
             </button>
           )}
         </div>
 
         {showSetBudget && isAdmin && (
-          <div style={{ backgroundColor: '#0D1321', borderRadius: 10, padding: 16, marginBottom: 20, border: '1px solid #F97316' }}>
+          <div style={{ backgroundColor: '#0D1321', borderRadius: 10, padding: 16, marginBottom: 20, border: '1px solid #FF6A00' }}>
             <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 8 }}>TOTAL BUDGET ($)</label>
             <div style={{ display: 'flex', gap: 10 }}>
               <input type="number" value={budgetInput} onChange={(e) => setBudgetInput(e.target.value)} placeholder="0.00" style={{ ...inputStyle, flex: 1 }} autoFocus />
-              <button onClick={handleSetBudget} disabled={savingBudget} style={{ padding: '10px 20px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingBudget ? '...' : 'Save'}</button>
+              <button onClick={handleSetBudget} disabled={savingBudget} style={{ padding: '10px 20px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingBudget ? '...' : 'Save'}</button>
               <button onClick={() => setShowSetBudget(false)} style={{ padding: '10px 16px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 8, color: '#6B7280', fontSize: 14, cursor: 'pointer' }}>Cancel</button>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
               <span style={{ fontSize: 12, color: '#6B7280' }}>Budget Used</span>
               <span style={{ fontSize: 12, fontWeight: 700, color: progressColor }}>{pct}%</span>
             </div>
-            <div style={{ height: 8, backgroundColor: '#1F2937', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: 8, backgroundColor: '#292929', borderRadius: 4, overflow: 'hidden' }}>
               <div style={{ height: '100%', width: `${Math.min(pct, 100)}%`, backgroundColor: progressColor, borderRadius: 4, transition: 'width 0.5s ease' }} />
             </div>
           </>
@@ -179,17 +179,17 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
       </div>
 
       {/* Expense List */}
-      <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', overflow: 'hidden' }}>
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #1F2937', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', overflow: 'hidden' }}>
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid #292929', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Expenses</h3>
           {canEdit && (
-            <button onClick={() => setShowAddExpense(true)} style={{ padding: '8px 16px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ Add Expense</button>
+            <button onClick={() => setShowAddExpense(true)} style={{ padding: '8px 16px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ Add Expense</button>
           )}
         </div>
 
-        <div style={{ padding: '12px 24px', borderBottom: '1px solid #1F2937', display: 'flex', gap: 8 }}>
+        <div style={{ padding: '12px 24px', borderBottom: '1px solid #292929', display: 'flex', gap: 8 }}>
           {['all', 'pending', 'approved', 'rejected'].map((s) => (
-            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s ? '#F97316' : '#1F2937', border: `1px solid ${filterStatus === s ? '#F97316' : '#374151'}`, color: filterStatus === s ? '#0A0F1E' : '#9CA3AF' }}>
+            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s ? '#FF6A00' : '#292929', border: `1px solid ${filterStatus === s ? '#FF6A00' : '#374151'}`, color: filterStatus === s ? '#0A0A0A' : '#9CA3AF' }}>
               {s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
@@ -213,7 +213,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
                     ? `${process.env.REACT_APP_SUPABASE_URL}/storage/v1/object/public/project-files/${expense.receipt_photo_key}`
                     : null;
                   return (
-                    <tr key={expense.id} style={{ borderTop: '1px solid #1F2937', backgroundColor: i % 2 === 0 ? 'transparent' : '#0D132120' }}>
+                    <tr key={expense.id} style={{ borderTop: '1px solid #292929', backgroundColor: i % 2 === 0 ? 'transparent' : '#0D132120' }}>
                       <td style={{ padding: '12px 14px', fontSize: 13, color: '#9CA3AF', whiteSpace: 'nowrap' }}>{new Date(expense.created_at).toLocaleDateString()}</td>
                       <td style={{ padding: '12px 14px', fontSize: 13 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -255,7 +255,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
           <div style={modalBox} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
               <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Add Expense</h3>
-              <button onClick={() => setShowAddExpense(false)} style={{ backgroundColor: '#1F2937', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
+              <button onClick={() => setShowAddExpense(false)} style={{ backgroundColor: '#292929', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
             </div>
             <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 8 }}>AMOUNT ($)</label>
@@ -273,7 +273,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setShowAddExpense(false)} style={{ flex: 1, padding: '12px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 10, color: '#6B7280', fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleAddExpense} disabled={savingExpense || !expenseAmount || !expenseDescription} style={{ flex: 2, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingExpense ? 'Saving...' : 'Submit Expense'}</button>
+              <button onClick={handleAddExpense} disabled={savingExpense || !expenseAmount || !expenseDescription} style={{ flex: 2, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingExpense ? 'Saving...' : 'Submit Expense'}</button>
             </div>
           </div>
         </div>
@@ -282,7 +282,7 @@ export function ProjectBudgetTab({ projectId, isAdmin, canEdit }: Props) {
       {/* Photo Lightbox */}
       {viewPhoto && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.95)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 2000 }} onClick={() => setViewPhoto(null)}>
-          <button onClick={() => setViewPhoto(null)} style={{ position: 'absolute', top: 24, right: 24, backgroundColor: '#1F2937', border: 'none', borderRadius: 20, color: '#FFFFFF', fontSize: 16, cursor: 'pointer', width: 40, height: 40 }}>✕</button>
+          <button onClick={() => setViewPhoto(null)} style={{ position: 'absolute', top: 24, right: 24, backgroundColor: '#292929', border: 'none', borderRadius: 20, color: '#FFFFFF', fontSize: 16, cursor: 'pointer', width: 40, height: 40 }}>✕</button>
           <img src={viewPhoto} alt="receipt" style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain', borderRadius: 8 }} onClick={(e) => e.stopPropagation()} />
         </div>
       )}

@@ -116,7 +116,7 @@ export default function AcceptInvitePage() {
   if (noSession) {
     return (
       <AuthShell title="Check your email" center>
-        <div className="fo-auth-badge" aria-hidden="true" style={{ backgroundColor: 'rgba(249, 115, 22, 0.12)', border: '2px solid #F97316', color: '#F97316' }}>
+        <div className="fo-auth-badge" aria-hidden="true" style={{ backgroundColor: 'rgba(255, 106, 0, 0.12)', border: '2px solid #FF6A00', color: '#FF6A00' }}>
           <Icon name="mail" size={24} strokeWidth={2} />
         </div>
         <p style={{ color: '#C7CDD6', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
@@ -133,8 +133,8 @@ export default function AcceptInvitePage() {
   if (!ready) {
     return (
       <AuthShell title="Activate your account">
-        <div role="status" aria-label="Checking your invitation" style={{ width: 120, height: 3, borderRadius: 2, backgroundColor: '#1A2235', overflow: 'hidden', marginTop: 16 }}>
-          <div className="fo-loading-bar" style={{ width: '40%', height: '100%', borderRadius: 2, backgroundColor: '#F97316' }} />
+        <div role="status" aria-label="Checking your invitation" style={{ width: 120, height: 3, borderRadius: 2, backgroundColor: '#212121', overflow: 'hidden', marginTop: 16 }}>
+          <div className="fo-loading-bar" style={{ width: '40%', height: '100%', borderRadius: 2, backgroundColor: '#FF6A00' }} />
         </div>
       </AuthShell>
     );
@@ -160,7 +160,7 @@ export default function AcceptInvitePage() {
             target="_blank"
             rel="noopener noreferrer"
             className="fo-auth-btn"
-            style={{ backgroundColor: 'transparent', border: '1px solid #2A3445', color: '#F9FAFB' }}
+            style={{ backgroundColor: 'transparent', border: '1px solid #333333', color: '#F9FAFB' }}
           >
             Get it on Google Play
           </a>

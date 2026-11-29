@@ -5,16 +5,16 @@ import type { CSSProperties } from 'react';
    Orange (accent) is for actions and the current page only, never for a status. */
 
 export const colors = {
-  bg: '#0A0F1E',
-  surface: '#111827',
-  surface2: '#1A2235',
-  border: '#2A3445',
+  bg: '#0D0D0D',
+  surface: '#161616',
+  surface2: '#212121',
+  border: '#333333',
   text: '#F9FAFB',
-  text2: '#C7CDD6',
-  text3: '#9CA3AF',
-  accent: '#F97316',
-  accentHover: '#FB923C',
-  onAccent: '#0A0F1E',
+  text2: '#D6D6D6',
+  text3: '#A8A8A8',
+  accent: '#FF6A00',
+  accentHover: '#FF8A33',
+  onAccent: '#0A0A0A',
   green: '#22C55E',
   blue: '#60A5FA',
   amber: '#FBBF24',
@@ -24,7 +24,19 @@ export const colors = {
   /** Card fill for an alert stat (e.g. flagged clock-ins above 0). */
   redSurface: '#2A1618',
   /** Progress bar track. */
-  track: '#1F2937',
+  track: '#292929',
+} as const;
+
+/** Desktop sidebar only -- light, never reused for anything else (the mobile bottom
+ *  nav and "More" sheet stay dark, using `colors` above). */
+export const sidebar = {
+  bg: '#F3F4F6',
+  border: '#D1D5DB',
+  text: '#374151',
+  wordmark: '#0A0A0A',
+  activeBg: '#FF6A00',
+  activeText: '#0A0A0A',
+  hoverBg: '#E5E7EB',
 } as const;
 
 export const fonts = {

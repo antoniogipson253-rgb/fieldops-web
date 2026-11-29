@@ -180,7 +180,7 @@ function ProjectMap({ projects, projectProgress }: { projects: any[]; projectPro
               <div style="width:8px;height:8px;border-radius:50%;background:${color};"></div>
               <span style="font-size:12px;color:#666;">${p.status?.replace('_', ' ')}</span>
             </div>
-            <a href="/projects/${p.id}" style="display:block;text-align:center;padding:6px 12px;background:#F97316;color:#0A0F1E;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">
+            <a href="/projects/${p.id}" style="display:block;text-align:center;padding:6px 12px;background:#FF6A00;color:#0A0A0A;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">
               View Project
             </a>
           </div>

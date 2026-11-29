@@ -10,7 +10,7 @@ interface Props {
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', backgroundColor: '#1F2937',
+  width: '100%', padding: '10px 14px', backgroundColor: '#292929',
   border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF',
   fontSize: 14, outline: 'none', boxSizing: 'border-box',
 };
@@ -22,15 +22,15 @@ const modalOverlay: React.CSSProperties = {
 };
 
 const modalBox: React.CSSProperties = {
-  backgroundColor: '#111827', borderRadius: 16, padding: 32,
-  width: '100%', maxWidth: 540, border: '1px solid #1F2937',
+  backgroundColor: '#161616', borderRadius: 16, padding: 32,
+  width: '100%', maxWidth: 540, border: '1px solid #292929',
   maxHeight: '85vh', overflowY: 'auto',
 };
 
 const statusColors: Record<string, string> = {
   draft: '#6B7280',
   sent: '#3B82F6',
-  under_review: '#F97316',
+  under_review: '#FF6A00',
   approved: '#22C55E',
   rejected: '#EF4444',
   void: '#4B5563',
@@ -197,15 +197,15 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
 
   return (
     <div style={{ color: '#FFFFFF' }}>
-      <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', overflow: 'hidden' }}>
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #1F2937', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', overflow: 'hidden' }}>
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid #292929', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Change Orders</h3>
-          {canEdit && <button onClick={() => setShowNewCO(true)} style={{ padding: '8px 16px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ New Change Order</button>}
+          {canEdit && <button onClick={() => setShowNewCO(true)} style={{ padding: '8px 16px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ New Change Order</button>}
         </div>
 
-        <div style={{ padding: '12px 24px', borderBottom: '1px solid #1F2937', display: 'flex', gap: 8 }}>
+        <div style={{ padding: '12px 24px', borderBottom: '1px solid #292929', display: 'flex', gap: 8 }}>
           {['all', 'pending', 'approved', 'rejected'].map((s) => (
-            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s ? '#F97316' : '#1F2937', border: `1px solid ${filterStatus === s ? '#F97316' : '#374151'}`, color: filterStatus === s ? '#0A0F1E' : '#9CA3AF' }}>
+            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s ? '#FF6A00' : '#292929', border: `1px solid ${filterStatus === s ? '#FF6A00' : '#374151'}`, color: filterStatus === s ? '#0A0A0A' : '#9CA3AF' }}>
               {s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
@@ -225,8 +225,8 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
             <tbody>
               {filtered.map((co: any, i: number) => (
                 <React.Fragment key={co.id}>
-                  <tr onClick={() => setExpandedId(expandedId === co.id ? null : co.id)} style={{ borderTop: '1px solid #1F2937', backgroundColor: expandedId === co.id ? '#1F293760' : i % 2 === 0 ? 'transparent' : '#0D132120', cursor: 'pointer' }}>
-                    <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 700, color: '#F97316' }}>#{co.co_number}</td>
+                  <tr onClick={() => setExpandedId(expandedId === co.id ? null : co.id)} style={{ borderTop: '1px solid #292929', backgroundColor: expandedId === co.id ? '#29292960' : i % 2 === 0 ? 'transparent' : '#0D132120', cursor: 'pointer' }}>
+                    <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 700, color: '#FF6A00' }}>#{co.co_number}</td>
                     <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 600 }}>{co.title}</td>
                     <td style={{ padding: '12px 16px', fontSize: 12, color: '#9CA3AF' }}>{co.reason}</td>
                     <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 700 }}>{co.estimated_cost ? `$${co.estimated_cost.toLocaleString()}` : '—'}</td>
@@ -239,7 +239,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
                   </tr>
                   {expandedId === co.id && (
                     <tr>
-                      <td colSpan={8} style={{ padding: 0, borderTop: '1px solid #1F2937' }}>
+                      <td colSpan={8} style={{ padding: 0, borderTop: '1px solid #292929' }}>
                         <div style={{ backgroundColor: '#0D1321', padding: 24 }}>
                           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
                             <div>
@@ -263,7 +263,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
                               )}
                             </div>
                             <div>
-                              <div style={{ backgroundColor: '#111827', borderRadius: 10, padding: 16 }}>
+                              <div style={{ backgroundColor: '#161616', borderRadius: 10, padding: 16 }}>
                                 <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 700, marginBottom: 12 }}>DETAILS</div>
                                 {[
                                   { label: 'Status', value: co.status.replace('_', ' '), color: statusColors[co.status] },
@@ -272,7 +272,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
                                   { label: 'Initiated By', value: (co.initiator as any)?.full_name ?? '—', color: '#FFFFFF' },
                                   { label: 'Created', value: new Date(co.created_at).toLocaleDateString(), color: '#9CA3AF' },
                                 ].map((item) => (
-                                  <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid #1F2937' }}>
+                                  <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid #292929' }}>
                                     <span style={{ fontSize: 12, color: '#6B7280' }}>{item.label}</span>
                                     <span style={{ fontSize: 12, fontWeight: 600, color: item.color }}>{item.value}</span>
                                   </div>
@@ -298,7 +298,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
                                 <button onClick={() => handleAdvanceStatus(co, 'sent')} style={{ padding: '8px 16px', backgroundColor: '#3B82F620', border: '1px solid #3B82F6', borderRadius: 8, color: '#3B82F6', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Mark as Sent</button>
                               )}
                               {co.status === 'sent' && (
-                                <button onClick={() => handleAdvanceStatus(co, 'under_review')} style={{ padding: '8px 16px', backgroundColor: '#F9731620', border: '1px solid #F97316', borderRadius: 8, color: '#F97316', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Mark as Under Review</button>
+                                <button onClick={() => handleAdvanceStatus(co, 'under_review')} style={{ padding: '8px 16px', backgroundColor: '#FF6A0020', border: '1px solid #FF6A00', borderRadius: 8, color: '#FF6A00', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Mark as Under Review</button>
                               )}
                               {co.status === 'under_review' && (
                                 <>
@@ -323,7 +323,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
                                           {(folders ?? []).map((f: any) => <option key={f.id} value={f.id}>{f.name}</option>)}
                                         </select>
                                       )}
-                                      <button onClick={() => handleConvertToTask(co, selectedFolderForTask)} disabled={!canCreate} style={{ padding: '8px 16px', backgroundColor: canCreate ? '#22C55E20' : '#1F2937', border: `1px solid ${canCreate ? '#22C55E' : '#374151'}`, borderRadius: 8, color: canCreate ? '#22C55E' : '#6B7280', fontSize: 13, fontWeight: 700, cursor: canCreate ? 'pointer' : 'not-allowed' }}>Create Task</button>
+                                      <button onClick={() => handleConvertToTask(co, selectedFolderForTask)} disabled={!canCreate} style={{ padding: '8px 16px', backgroundColor: canCreate ? '#22C55E20' : '#292929', border: `1px solid ${canCreate ? '#22C55E' : '#374151'}`, borderRadius: 8, color: canCreate ? '#22C55E' : '#6B7280', fontSize: 13, fontWeight: 700, cursor: canCreate ? 'pointer' : 'not-allowed' }}>Create Task</button>
                                       <button onClick={() => { setShowFolderPicker(null); setConvertError(null); }} style={{ padding: '8px 12px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 8, color: '#6B7280', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
                                       {convertError && <span role="alert" style={{ fontSize: 13, color: '#FCA5A5' }}>{convertError}</span>}
                                     </>
@@ -354,7 +354,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
           <div style={modalBox} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
               <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>New Change Order</h3>
-              <button onClick={() => setShowNewCO(false)} style={{ backgroundColor: '#1F2937', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
+              <button onClick={() => setShowNewCO(false)} style={{ backgroundColor: '#292929', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
             </div>
             <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 8 }}>TITLE *</label>
@@ -380,7 +380,7 @@ export function ProjectChangeOrdersTab({ projectId, isAdmin, canEdit }: Props) {
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setShowNewCO(false)} style={{ flex: 1, padding: '12px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 10, color: '#6B7280', fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleCreateCO} disabled={savingCO || !newTitle.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingCO ? 'Creating...' : 'Create Change Order'}</button>
+              <button onClick={handleCreateCO} disabled={savingCO || !newTitle.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingCO ? 'Creating...' : 'Create Change Order'}</button>
             </div>
           </div>
         </div>

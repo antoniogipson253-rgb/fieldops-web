@@ -10,7 +10,7 @@ interface Props {
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', backgroundColor: '#1F2937',
+  width: '100%', padding: '10px 14px', backgroundColor: '#292929',
   border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF',
   fontSize: 14, outline: 'none', boxSizing: 'border-box',
 };
@@ -22,13 +22,13 @@ const modalOverlay: React.CSSProperties = {
 };
 
 const modalBox: React.CSSProperties = {
-  backgroundColor: '#111827', borderRadius: 16, padding: 32,
-  width: '100%', maxWidth: 520, border: '1px solid #1F2937',
+  backgroundColor: '#161616', borderRadius: 16, padding: 32,
+  width: '100%', maxWidth: 520, border: '1px solid #292929',
   maxHeight: '85vh', overflowY: 'auto',
 };
 
 const statusColors: Record<string, string> = {
-  open: '#F97316',
+  open: '#FF6A00',
   answered: '#22C55E',
   closed: '#6B7280',
   void: '#4B5563',
@@ -111,15 +111,15 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
 
   return (
     <div style={{ color: '#FFFFFF' }}>
-      <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', overflow: 'hidden' }}>
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #1F2937', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', overflow: 'hidden' }}>
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid #292929', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>RFI Log</h3>
-          <button onClick={() => setShowNewRFI(true)} style={{ padding: '8px 16px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ New RFI</button>
+          <button onClick={() => setShowNewRFI(true)} style={{ padding: '8px 16px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>+ New RFI</button>
         </div>
 
-        <div style={{ padding: '12px 24px', borderBottom: '1px solid #1F2937', display: 'flex', gap: 8 }}>
+        <div style={{ padding: '12px 24px', borderBottom: '1px solid #292929', display: 'flex', gap: 8 }}>
           {[{ key: 'all', label: 'All' }, { key: 'open', label: 'Open' }, { key: 'answered', label: 'Answered' }, { key: 'closed', label: 'Closed' }].map((s) => (
-            <button key={s.key} onClick={() => setFilterStatus(s.key)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s.key ? '#F97316' : '#1F2937', border: `1px solid ${filterStatus === s.key ? '#F97316' : '#374151'}`, color: filterStatus === s.key ? '#0A0F1E' : '#9CA3AF' }}>
+            <button key={s.key} onClick={() => setFilterStatus(s.key)} style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: filterStatus === s.key ? '#FF6A00' : '#292929', border: `1px solid ${filterStatus === s.key ? '#FF6A00' : '#374151'}`, color: filterStatus === s.key ? '#0A0A0A' : '#9CA3AF' }}>
               {s.label}
             </button>
           ))}
@@ -141,8 +141,8 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
                 const isOverdue = isPastDue(rfi.due_date) && rfi.status === 'open';
                 return (
                   <React.Fragment key={rfi.id}>
-                    <tr onClick={() => setExpandedId(expandedId === rfi.id ? null : rfi.id)} style={{ borderTop: '1px solid #1F2937', backgroundColor: expandedId === rfi.id ? '#1F293760' : i % 2 === 0 ? 'transparent' : '#0D132120', cursor: 'pointer' }}>
-                      <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 700, color: '#F97316' }}>#{rfi.rfi_number}</td>
+                    <tr onClick={() => setExpandedId(expandedId === rfi.id ? null : rfi.id)} style={{ borderTop: '1px solid #292929', backgroundColor: expandedId === rfi.id ? '#29292960' : i % 2 === 0 ? 'transparent' : '#0D132120', cursor: 'pointer' }}>
+                      <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 700, color: '#FF6A00' }}>#{rfi.rfi_number}</td>
                       <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 600 }}>{rfi.subject}</td>
                       <td style={{ padding: '12px 16px', fontSize: 12, color: '#9CA3AF' }}>{rfi.directed_to ?? '—'}</td>
                       <td style={{ padding: '12px 16px', fontSize: 12, color: isOverdue ? '#EF4444' : '#9CA3AF', fontWeight: isOverdue ? 700 : 400 }}>
@@ -157,7 +157,7 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
                     </tr>
                     {expandedId === rfi.id && (
                       <tr>
-                        <td colSpan={8} style={{ padding: 0, borderTop: '1px solid #1F2937' }}>
+                        <td colSpan={8} style={{ padding: 0, borderTop: '1px solid #292929' }}>
                           <div style={{ backgroundColor: '#0D1321', padding: 24 }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
                               <div>
@@ -173,14 +173,14 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
                                 )}
                               </div>
                               <div>
-                                <div style={{ backgroundColor: '#111827', borderRadius: 10, padding: 16 }}>
+                                <div style={{ backgroundColor: '#161616', borderRadius: 10, padding: 16 }}>
                                   {[
                                     { label: 'Submitted By', value: (rfi.submitter as any)?.full_name ?? '—', color: '#FFFFFF' },
                                     { label: 'Date', value: new Date(rfi.created_at).toLocaleDateString(), color: '#9CA3AF' },
                                     { label: 'Due Date', value: rfi.due_date ? formatDateOnly(rfi.due_date) : '—', color: isOverdue ? '#EF4444' : '#FFFFFF' },
                                     { label: 'Status', value: rfi.status, color: statusColors[rfi.status] ?? '#6B7280' },
                                   ].map((item) => (
-                                    <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid #1F2937' }}>
+                                    <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid #292929' }}>
                                       <span style={{ fontSize: 12, color: '#6B7280' }}>{item.label}</span>
                                       <span style={{ fontSize: 12, fontWeight: 600, color: item.color }}>{item.value}</span>
                                     </div>
@@ -200,15 +200,15 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
                             )}
 
                             {rfi.status === 'open' && (isAdmin || canEdit) && (
-                              <div style={{ backgroundColor: '#111827', borderRadius: 10, padding: 16 }}>
+                              <div style={{ backgroundColor: '#161616', borderRadius: 10, padding: 16 }}>
                                 <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 700, marginBottom: 12 }}>SUBMIT RESPONSE</div>
                                 <textarea value={responseText} onChange={(e) => setResponseText(e.target.value)} placeholder="Enter your response..." style={{ ...inputStyle, resize: 'vertical', minHeight: 80, fontFamily: 'inherit' }} />
                                 <div style={{ display: 'flex', gap: 10, marginTop: 12, alignItems: 'center' }}>
-                                  <select value={responseStatus} onChange={(e) => setResponseStatus(e.target.value)} style={{ padding: '8px 12px', backgroundColor: '#1F2937', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 13, cursor: 'pointer', outline: 'none' }}>
+                                  <select value={responseStatus} onChange={(e) => setResponseStatus(e.target.value)} style={{ padding: '8px 12px', backgroundColor: '#292929', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 13, cursor: 'pointer', outline: 'none' }}>
                                     <option value="answered">Mark as Answered</option>
                                     <option value="closed">Mark as Closed</option>
                                   </select>
-                                  <button onClick={() => handleSubmitResponse(rfi)} disabled={savingResponse || !responseText.trim()} style={{ padding: '8px 20px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                                  <button onClick={() => handleSubmitResponse(rfi)} disabled={savingResponse || !responseText.trim()} style={{ padding: '8px 20px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                                     {savingResponse ? 'Submitting...' : 'Submit Response'}
                                   </button>
                                 </div>
@@ -232,7 +232,7 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
           <div style={modalBox} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
               <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>New RFI</h3>
-              <button onClick={() => setShowNewRFI(false)} style={{ backgroundColor: '#1F2937', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
+              <button onClick={() => setShowNewRFI(false)} style={{ backgroundColor: '#292929', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
             </div>
             <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 8 }}>SUBJECT *</label>
@@ -252,7 +252,7 @@ export function ProjectRFITab({ projectId, isAdmin, canEdit }: Props) {
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setShowNewRFI(false)} style={{ flex: 1, padding: '12px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 10, color: '#6B7280', fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleCreateRFI} disabled={savingRFI || !newSubject.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingRFI ? 'Creating...' : 'Create RFI'}</button>
+              <button onClick={handleCreateRFI} disabled={savingRFI || !newSubject.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingRFI ? 'Creating...' : 'Create RFI'}</button>
             </div>
           </div>
         </div>

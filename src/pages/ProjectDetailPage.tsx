@@ -1116,7 +1116,7 @@ async function handleSaveTask() {
               <label style={labelStyle}>CLIENT ACCESS</label>
               <button
                 onClick={() => setEditClientPhotosEnabled(!editClientPhotosEnabled)}
-                style={{ padding: '10px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', backgroundColor: editClientPhotosEnabled ? '#F9731620' : colors.surface2, border: `1px solid ${editClientPhotosEnabled ? '#F97316' : colors.border}`, color: editClientPhotosEnabled ? '#F97316' : '#9CA3AF' }}
+                style={{ padding: '10px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', backgroundColor: editClientPhotosEnabled ? '#FF6A0020' : colors.surface2, border: `1px solid ${editClientPhotosEnabled ? '#FF6A00' : colors.border}`, color: editClientPhotosEnabled ? '#FF6A00' : '#9CA3AF' }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: 4, border: `1.5px solid ${editClientPhotosEnabled ? colors.accent : colors.text3}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{editClientPhotosEnabled && <Icon name="check" size={11} strokeWidth={3} />}</span>Show site photos to client</span>
               </button>
@@ -1132,7 +1132,7 @@ async function handleSaveTask() {
           )}
           <div style={{ display: 'flex', gap: 10 }}>
             <button onClick={() => setShowEditProject(false)} style={{ padding: '10px 20px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 8, color: colors.text3, fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-            <button onClick={handleSaveProject} disabled={savingProject} style={{ padding: '10px 24px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingProject ? 'Saving...' : 'Save Changes'}</button>
+            <button onClick={handleSaveProject} disabled={savingProject} style={{ padding: '10px 24px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingProject ? 'Saving...' : 'Save Changes'}</button>
           </div>
         </div>
       )}
@@ -1175,7 +1175,7 @@ async function handleSaveTask() {
           {/* Invite type toggle */}
           <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
             {(['team', 'client'] as const).map((t) => (
-              <button key={t} onClick={() => setInviteType(t)} style={{ flex: 1, padding: '8px 12px', backgroundColor: inviteType === t ? (t === 'team' ? '#F9731620' : '#3B82F620') : colors.surface2, border: `1px solid ${inviteType === t ? (t === 'team' ? '#F97316' : colors.blue) : colors.border}`, borderRadius: 8, color: inviteType === t ? (t === 'team' ? '#F97316' : colors.blue) : colors.text3, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+              <button key={t} onClick={() => setInviteType(t)} style={{ flex: 1, padding: '8px 12px', backgroundColor: inviteType === t ? (t === 'team' ? '#FF6A0020' : '#3B82F620') : colors.surface2, border: `1px solid ${inviteType === t ? (t === 'team' ? '#FF6A00' : colors.blue) : colors.border}`, borderRadius: 8, color: inviteType === t ? (t === 'team' ? '#FF6A00' : colors.blue) : colors.text3, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                 {t === 'team' ? 'Team member' : 'Client'}
               </button>
             ))}
@@ -1273,7 +1273,7 @@ async function handleSaveTask() {
                         placeholder="Add checklist item..."
                         style={{ flex: 1, padding: '8px 12px', backgroundColor: colors.surface2, border: `1px solid ${colors.border}`, borderRadius: 8, color: colors.text, fontSize: 13, outline: 'none' }}
                       />
-                      <button onClick={handleAddChecklistItem} disabled={addingChecklistItem || !newChecklistItemText.trim()} style={{ padding: '8px 16px', backgroundColor: !newChecklistItemText.trim() || addingChecklistItem ? colors.surface2 : '#F97316', border: 'none', borderRadius: 8, color: !newChecklistItemText.trim() || addingChecklistItem ? colors.text3 : '#0A0F1E', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                      <button onClick={handleAddChecklistItem} disabled={addingChecklistItem || !newChecklistItemText.trim()} style={{ padding: '8px 16px', backgroundColor: !newChecklistItemText.trim() || addingChecklistItem ? colors.surface2 : '#FF6A00', border: 'none', borderRadius: 8, color: !newChecklistItemText.trim() || addingChecklistItem ? colors.text3 : '#0A0A0A', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                         {addingChecklistItem ? 'Adding...' : '+ Add'}
                       </button>
                     </div>
@@ -1298,7 +1298,7 @@ async function handleSaveTask() {
               )}
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
-              {canEdit && <button onClick={() => { closeViewTask(); openEditTask(viewTask); }} style={{ flex: 1, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>Edit Task</button>}
+              {canEdit && <button onClick={() => { closeViewTask(); openEditTask(viewTask); }} style={{ flex: 1, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>Edit Task</button>}
               <button onClick={closeViewTask} style={{ padding: '12px 20px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 8, color: colors.text3, fontSize: 14, cursor: 'pointer' }}>Close</button>
             </div>
           </div>
@@ -1335,7 +1335,7 @@ async function handleSaveTask() {
                       key={uid}
                       type="button"
                       onClick={() => setEditTaskAssigneeIds(selected ? editTaskAssigneeIds.filter((x) => x !== uid) : [...editTaskAssigneeIds, uid])}
-                      style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: selected ? '#F9731620' : colors.surface2, border: `1px solid ${selected ? '#F97316' : colors.border}`, color: selected ? '#F97316' : '#9CA3AF' }}
+                      style={{ padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: 'pointer', backgroundColor: selected ? '#FF6A0020' : colors.surface2, border: `1px solid ${selected ? '#FF6A00' : colors.border}`, color: selected ? '#FF6A00' : '#9CA3AF' }}
                     >
                       {selected && <Icon name="check" size={12} strokeWidth={3} style={{ marginRight: 6 }} />}{(m.profile as any)?.full_name ?? 'Unknown'}
                     </button>
@@ -1368,7 +1368,7 @@ async function handleSaveTask() {
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setSelectedTask(null)} style={{ flex: 1, padding: '12px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 8, color: colors.text3, fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleSaveTask} disabled={savingTask} style={{ flex: 2, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingTask ? 'Saving...' : 'Save Changes'}</button>
+              <button onClick={handleSaveTask} disabled={savingTask} style={{ flex: 2, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>{savingTask ? 'Saving...' : 'Save Changes'}</button>
             </div>
           </div>
         </div>
@@ -1402,14 +1402,14 @@ async function handleSaveTask() {
           )}
           {importMode === 'manual' && importStep === 'input' && (
             <>
-              <button onClick={() => setImportMode(null)} style={{ backgroundColor: 'transparent', border: 'none', color: '#F97316', fontSize: 13, cursor: 'pointer', padding: 0, marginBottom: 14 }}>← Back</button>
+              <button onClick={() => setImportMode(null)} style={{ backgroundColor: 'transparent', border: 'none', color: '#FF6A00', fontSize: 13, cursor: 'pointer', padding: 0, marginBottom: 14 }}>← Back</button>
               <div style={{ overflowX: 'auto', borderRadius: 8, border: `1px solid ${colors.border}` }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#1A2235' }}>
+                    <tr style={{ backgroundColor: '#212121' }}>
                       <th style={{ width: 36, padding: '9px 8px', textAlign: 'center', fontSize: 11, color: colors.text3, borderRight: `1px solid ${colors.border}`, borderBottom: `2px solid ${colors.border}` }}></th>
                       {[{ label: 'Task Name', required: true }, { label: 'Description', required: false }, { label: 'Priority', required: false }, { label: 'Due Date', required: false }].map((col, ci) => (
-                        <th key={ci} style={{ padding: '9px 12px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: col.required ? '#F97316' : '#9CA3AF', borderRight: ci < 3 ? `1px solid ${colors.border}` : 'none', borderBottom: `2px solid ${colors.border}`, whiteSpace: 'nowrap' }}>
+                        <th key={ci} style={{ padding: '9px 12px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: col.required ? '#FF6A00' : '#9CA3AF', borderRight: ci < 3 ? `1px solid ${colors.border}` : 'none', borderBottom: `2px solid ${colors.border}`, whiteSpace: 'nowrap' }}>
                           {col.label}{col.required && <span style={{ color: colors.red, marginLeft: 2 }}>*</span>}
                         </th>
                       ))}
@@ -1418,7 +1418,7 @@ async function handleSaveTask() {
                   </thead>
                   <tbody>
                     {manualTasks.map((task, i) => (
-                      <tr key={i} style={{ backgroundColor: i % 2 === 0 ? '#111827' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
+                      <tr key={i} style={{ backgroundColor: i % 2 === 0 ? '#161616' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
                         <td style={{ padding: '5px 8px', textAlign: 'center', fontSize: 11, color: colors.text3, borderRight: `1px solid ${colors.border}`, userSelect: 'none' }}>{i + 1}</td>
                         <td style={cellStyle}><input value={task.title} onChange={(e) => { const u = [...manualTasks]; u[i].title = e.target.value; setManualTasks(u); }} placeholder="Enter task name..." style={{ ...cellInputStyle, color: task.title ? colors.text : colors.text3, minWidth: 200 }} /></td>
                         <td style={{ ...cellStyle, borderLeft: `1px solid ${colors.border}` }}><input value={task.description} onChange={(e) => { const u = [...manualTasks]; u[i].description = e.target.value; setManualTasks(u); }} placeholder="Optional..." style={{ ...cellInputStyle, color: task.description ? colors.text2 : colors.text3, minWidth: 150 }} /></td>
@@ -1443,7 +1443,7 @@ async function handleSaveTask() {
                       </tr>
                     )}
                     {project?.project_type === 'checklist' && !selectedFolderManaged && manualTasks.map((task, i) => (
-                      <tr key={`checklist-${i}`} style={{ backgroundColor: i % 2 === 0 ? '#111827' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
+                      <tr key={`checklist-${i}`} style={{ backgroundColor: i % 2 === 0 ? '#161616' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
                         <td colSpan={6} style={{ padding: '8px 16px 14px 44px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
                             <span style={{ fontSize: 11, fontWeight: 700, color: colors.text3, letterSpacing: 1 }}>CHECKLIST ITEMS (OPTIONAL)</span>
@@ -1483,7 +1483,7 @@ async function handleSaveTask() {
                                   const u = [...manualTasks]; u[i].checklistItems = [...u[i].checklistItems, task.newItemDraft.trim()]; u[i].newItemDraft = ''; setManualTasks(u);
                                 }}
                                 disabled={!task.newItemDraft.trim()}
-                                style={{ padding: '7px 14px', backgroundColor: !task.newItemDraft.trim() ? colors.surface2 : '#F97316', border: 'none', borderRadius: 8, color: !task.newItemDraft.trim() ? colors.text3 : '#0A0F1E', fontSize: 12, fontWeight: 700, cursor: !task.newItemDraft.trim() ? 'not-allowed' : 'pointer' }}
+                                style={{ padding: '7px 14px', backgroundColor: !task.newItemDraft.trim() ? colors.surface2 : '#FF6A00', border: 'none', borderRadius: 8, color: !task.newItemDraft.trim() ? colors.text3 : '#0A0A0A', fontSize: 12, fontWeight: 700, cursor: !task.newItemDraft.trim() ? 'not-allowed' : 'pointer' }}
                               >+ Add</button>
                             </div>
                           )}
@@ -1495,7 +1495,7 @@ async function handleSaveTask() {
               </div>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 12 }}>
                 <button onClick={() => setManualTasks([...manualTasks, { title: '', description: '', priority: 'medium', dueDate: '', checklistItems: [], newItemDraft: '' }])} style={{ padding: '7px 14px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 8, color: '#9CA3AF', fontSize: 12, cursor: 'pointer' }}>+ Add Row</button>
-                <button onClick={handleSaveManual} disabled={importing || !selectedFolder || !manualTasks.some(t => t.title.trim())} style={{ padding: '10px 24px', backgroundColor: !selectedFolder || !manualTasks.some(t => t.title.trim()) || importing ? colors.surface2 : '#F97316', border: 'none', borderRadius: 8, color: !selectedFolder || !manualTasks.some(t => t.title.trim()) || importing ? colors.text3 : '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: !selectedFolder || importing ? 'not-allowed' : 'pointer' }}>
+                <button onClick={handleSaveManual} disabled={importing || !selectedFolder || !manualTasks.some(t => t.title.trim())} style={{ padding: '10px 24px', backgroundColor: !selectedFolder || !manualTasks.some(t => t.title.trim()) || importing ? colors.surface2 : '#FF6A00', border: 'none', borderRadius: 8, color: !selectedFolder || !manualTasks.some(t => t.title.trim()) || importing ? colors.text3 : '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: !selectedFolder || importing ? 'not-allowed' : 'pointer' }}>
                   {importing ? 'Saving...' : !selectedFolder ? 'Select a folder first' : `Save ${manualTasks.filter(t => t.title.trim()).length} Task${manualTasks.filter(t => t.title.trim()).length !== 1 ? 's' : ''}`}
                 </button>
                 {manualTasks.some(t => t.title.trim()) && <span style={{ fontSize: 12, color: colors.green, fontWeight: 600 }}><Icon name="check" size={13} strokeWidth={3} /> {manualTasks.filter(t => t.title.trim()).length} ready</span>}
@@ -1504,15 +1504,15 @@ async function handleSaveTask() {
           )}
           {importMode === 'paste' && importStep === 'input' && (
             <>
-              <button onClick={() => setImportMode(null)} style={{ backgroundColor: 'transparent', border: 'none', color: '#F97316', fontSize: 13, cursor: 'pointer', padding: 0, marginBottom: 14 }}>← Back</button>
+              <button onClick={() => setImportMode(null)} style={{ backgroundColor: 'transparent', border: 'none', color: '#FF6A00', fontSize: 13, cursor: 'pointer', padding: 0, marginBottom: 14 }}>← Back</button>
               <div style={{ fontSize: 12, color: colors.text3, marginBottom: 10 }}>Copy cells from Excel → click the table below → press <strong style={{ color: colors.text }}>Ctrl+V</strong></div>
               <div style={{ overflowX: 'auto', borderRadius: 8, border: `2px solid ${pastedText ? colors.green : colors.border}`, cursor: 'text', outline: 'none', position: 'relative' }} tabIndex={0} onPaste={(e) => { e.preventDefault(); const text = e.clipboardData.getData('text'); setPastedText(text); }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#1A2235' }}>
+                    <tr style={{ backgroundColor: '#212121' }}>
                       <th style={{ width: 36, padding: '9px 8px', textAlign: 'center', fontSize: 11, color: colors.text3, borderRight: `1px solid ${colors.border}`, borderBottom: `2px solid ${colors.border}` }}></th>
                       {[{ label: 'A — Task Name', required: true }, { label: 'B — Description', required: false }, { label: 'C — Priority', required: false }, { label: 'D — Due Date (YYYY-MM-DD)', required: false }].map((col, ci) => (
-                        <th key={ci} style={{ padding: '9px 12px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: col.required ? '#F97316' : '#9CA3AF', borderRight: ci < 3 ? `1px solid ${colors.border}` : 'none', borderBottom: `2px solid ${colors.border}`, whiteSpace: 'nowrap' }}>
+                        <th key={ci} style={{ padding: '9px 12px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: col.required ? '#FF6A00' : '#9CA3AF', borderRight: ci < 3 ? `1px solid ${colors.border}` : 'none', borderBottom: `2px solid ${colors.border}`, whiteSpace: 'nowrap' }}>
                           {col.label}{col.required && <span style={{ color: colors.red, marginLeft: 2 }}>*</span>}
                         </th>
                       ))}
@@ -1521,7 +1521,7 @@ async function handleSaveTask() {
                   <tbody>
                     {pastedRows.length > 0
                       ? pastedRows.map((row, i) => (
-                          <tr key={i} style={{ backgroundColor: i % 2 === 0 ? '#111827' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
+                          <tr key={i} style={{ backgroundColor: i % 2 === 0 ? '#161616' : colors.bg, borderBottom: `1px solid ${colors.border}` }}>
                             <td style={{ padding: '7px 8px', textAlign: 'center', fontSize: 11, color: colors.text3, borderRight: `1px solid ${colors.border}`, userSelect: 'none' }}>{i + 1}</td>
                             <td style={{ padding: '7px 12px', fontSize: 13, color: row.title ? colors.text : colors.text3, borderRight: `1px solid ${colors.border}` }}>{row.title || ''}</td>
                             <td style={{ padding: '7px 12px', fontSize: 13, color: row.description ? colors.text2 : colors.text3, borderRight: `1px solid ${colors.border}` }}>{row.description || ''}</td>
@@ -1530,7 +1530,7 @@ async function handleSaveTask() {
                           </tr>
                         ))
                       : [1, 2, 3, 4, 5, 6, 7, 8].map((row) => (
-                          <tr key={row} style={{ backgroundColor: row % 2 === 0 ? colors.bg : '#111827', borderBottom: `1px solid ${colors.border}` }}>
+                          <tr key={row} style={{ backgroundColor: row % 2 === 0 ? colors.bg : '#161616', borderBottom: `1px solid ${colors.border}` }}>
                             <td style={{ padding: '7px 8px', textAlign: 'center', fontSize: 11, color: colors.text3, borderRight: `1px solid ${colors.border}`, userSelect: 'none' }}>{row}</td>
                             <td style={{ padding: '7px 12px', borderRight: `1px solid ${colors.border}`, height: 34 }}></td>
                             <td style={{ padding: '7px 12px', borderRight: `1px solid ${colors.border}` }}></td>
@@ -1543,7 +1543,7 @@ async function handleSaveTask() {
                 </table>
                 {!pastedText && (
                   <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-                    <div style={{ backgroundColor: '#1A2235CC', borderRadius: 8, padding: '10px 20px', fontSize: 13, color: '#9CA3AF', fontWeight: 600, textAlign: 'center' }}>
+                    <div style={{ backgroundColor: '#212121CC', borderRadius: 8, padding: '10px 20px', fontSize: 13, color: '#9CA3AF', fontWeight: 600, textAlign: 'center' }}>
                       Click here then press Ctrl+V to paste your Excel data
                     </div>
                   </div>
@@ -1554,7 +1554,7 @@ async function handleSaveTask() {
                 {pastedText && <button onClick={() => setPastedText('')} style={{ padding: '4px 10px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 6, color: colors.text3, fontSize: 11, cursor: 'pointer' }}>Clear</button>}
               </div>
               <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
-                <button onClick={handlePastePreview} disabled={!pastedText.trim()} style={{ padding: '10px 24px', backgroundColor: pastedText.trim() ? '#F97316' : colors.surface2, border: 'none', borderRadius: 8, color: pastedText.trim() ? '#0A0F1E' : colors.text3, fontSize: 14, fontWeight: 700, cursor: pastedText.trim() ? 'pointer' : 'not-allowed' }}>Preview Tasks →</button>
+                <button onClick={handlePastePreview} disabled={!pastedText.trim()} style={{ padding: '10px 24px', backgroundColor: pastedText.trim() ? '#FF6A00' : colors.surface2, border: 'none', borderRadius: 8, color: pastedText.trim() ? '#0A0A0A' : colors.text3, fontSize: 14, fontWeight: 700, cursor: pastedText.trim() ? 'pointer' : 'not-allowed' }}>Preview Tasks →</button>
               </div>
             </>
           )}
@@ -1567,7 +1567,7 @@ async function handleSaveTask() {
               <div style={{ overflowX: 'auto', borderRadius: 8, border: `1px solid ${colors.border}`, marginBottom: 16 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#1A2235' }}>
+                    <tr style={{ backgroundColor: '#212121' }}>
                       {['Task Name', 'Description', 'Priority', 'Due Date', 'Status'].map((h, i) => (
                         <th key={i} style={{ padding: '8px 12px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: colors.text3, borderBottom: `1px solid ${colors.border}`, borderRight: i < 4 ? `1px solid ${colors.border}` : 'none' }}>{h}</th>
                       ))}
@@ -1575,7 +1575,7 @@ async function handleSaveTask() {
                   </thead>
                   <tbody>
                     {parsedTasks.map((task, i) => (
-                      <tr key={i} style={{ backgroundColor: task.valid ? (i % 2 === 0 ? '#111827' : colors.bg) : '#2D1515', borderBottom: `1px solid ${colors.border}` }}>
+                      <tr key={i} style={{ backgroundColor: task.valid ? (i % 2 === 0 ? '#161616' : colors.bg) : '#2D1515', borderBottom: `1px solid ${colors.border}` }}>
                         <td style={{ padding: '7px 12px', fontSize: 13, color: task.valid ? colors.text : colors.text3, borderRight: `1px solid ${colors.border}` }}>{task.title || '(empty)'}</td>
                         <td style={{ padding: '7px 12px', fontSize: 12, color: '#9CA3AF', borderRight: `1px solid ${colors.border}` }}>{task.description || '—'}</td>
                         <td style={{ padding: '7px 12px', fontSize: 12, borderRight: `1px solid ${colors.border}` }}><span style={{ color: task.priority === 'high' ? colors.red : task.priority === 'low' ? colors.text3 : colors.amber, fontWeight: 700 }}>{task.priority}</span></td>
@@ -1593,7 +1593,7 @@ async function handleSaveTask() {
               )}
               <div style={{ display: 'flex', gap: 10 }}>
                 <button onClick={() => setImportStep('input')} style={{ padding: '10px 20px', backgroundColor: 'transparent', border: `1px solid ${colors.border}`, borderRadius: 8, color: colors.text3, fontSize: 14, cursor: 'pointer' }}>← Edit</button>
-                <button onClick={handleImport} disabled={importing || !selectedFolder || validCount === 0} style={{ flex: 1, padding: '10px 24px', backgroundColor: importing || !selectedFolder || validCount === 0 ? colors.surface2 : '#F97316', border: 'none', borderRadius: 8, color: importing || !selectedFolder || validCount === 0 ? colors.text3 : '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: importing || !selectedFolder || validCount === 0 ? 'not-allowed' : 'pointer' }}>
+                <button onClick={handleImport} disabled={importing || !selectedFolder || validCount === 0} style={{ flex: 1, padding: '10px 24px', backgroundColor: importing || !selectedFolder || validCount === 0 ? colors.surface2 : '#FF6A00', border: 'none', borderRadius: 8, color: importing || !selectedFolder || validCount === 0 ? colors.text3 : '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: importing || !selectedFolder || validCount === 0 ? 'not-allowed' : 'pointer' }}>
                   {importing ? 'Importing...' : !selectedFolder ? 'Select a folder first' : `Import ${validCount} Tasks`}
                 </button>
               </div>
@@ -1605,7 +1605,7 @@ async function handleSaveTask() {
               <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>
                 {`${parsedTasks.filter(t => t.valid !== false).length} Tasks Added!`}
               </div>
-              <button onClick={resetImport} style={{ padding: '10px 24px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Done</button>
+              <button onClick={resetImport} style={{ padding: '10px 24px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Done</button>
             </div>
           )}
           {importStep === 'assign-checklist' && (
@@ -1648,7 +1648,7 @@ async function handleSaveTask() {
                 </>
               )}
               <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-                <button onClick={handleFinishAssignChecklist} disabled={assignSaving} style={{ padding: '10px 24px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: assignSaving ? 'not-allowed' : 'pointer' }}>
+                <button onClick={handleFinishAssignChecklist} disabled={assignSaving} style={{ padding: '10px 24px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: assignSaving ? 'not-allowed' : 'pointer' }}>
                   {assignSaving ? 'Saving...' : 'Done — Save & Close'}
                 </button>
               </div>

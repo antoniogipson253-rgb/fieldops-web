@@ -3,22 +3,22 @@
 
 :root {
   /* Surfaces */
-  --bg: #0A0F1E;
-  --surface: #111827;
-  --surface-2: #1A2235;
-  --border: #2A3445;
+  --bg: #0D0D0D;
+  --surface: #161616;
+  --surface-2: #212121;
+  --border: #333333;
 
   /* Text */
   --text: #F9FAFB;
-  --text-2: #C7CDD6;
-  --text-3: #9CA3AF;
+  --text-2: #D6D6D6;
+  --text-3: #A8A8A8;
 
   /* Brand: orange is for actions and the current page only */
-  --accent: #F97316;
-  --accent-hover: #FB923C;
-  --on-accent: #0A0F1E;
+  --accent: #FF6A00;
+  --accent-hover: #FF8A33;
+  --on-accent: #0A0A0A;
 
-  --track: #1F2937;
+  --track: #292929;
 
   /* Status */
   --status-green: #22C55E;
@@ -130,7 +130,7 @@ button,
 }
 .fo-card-link:hover {
   transform: translateY(-1px);
-  border-color: rgba(249, 115, 22, 0.7) !important;
+  border-color: rgba(255, 106, 0, 0.7) !important;
 }
 
 /* List rows: hover background. Rows must not set their own inline background. */
@@ -346,7 +346,7 @@ button.fo-row {
   color: var(--text);
 }
 .fo-menu-item.is-active {
-  background-color: rgba(249, 115, 22, 0.14);
+  background-color: rgba(255, 106, 0, 0.14);
   border-left-color: var(--accent);
   color: var(--text);
 }
@@ -439,7 +439,7 @@ button.fo-row {
   font-weight: 600;
   padding: 1px 7px;
   border-radius: var(--radius-pill);
-  background-color: var(--track, #1F2937);
+  background-color: var(--track, #292929);
   color: var(--text-2);
 }
 .fo-folder-row.is-active .fo-folder-count {
@@ -583,6 +583,18 @@ button.fo-row {
 .fo-nav-item.is-active:hover {
   background-color: var(--accent);
   color: var(--on-accent);
+}
+
+/* Desktop sidebar only (light) -- the mobile bottom nav and "More" sheet are not inside
+   .desktop-sidebar, so they keep the dark .fo-nav-item rules above untouched. Active state
+   needs no override: --accent/--on-accent already give #FF6A00/#0A0A0A, exactly what the
+   light sidebar wants too. */
+.desktop-sidebar .fo-nav-item {
+  color: #374151;
+}
+.desktop-sidebar .fo-nav-item:hover {
+  background-color: #E5E7EB;
+  color: #374151;
 }
 
 /* Skeleton loading shapes */

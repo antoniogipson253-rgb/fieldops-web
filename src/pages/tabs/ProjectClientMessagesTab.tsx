@@ -8,7 +8,7 @@ interface Props {
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', backgroundColor: '#1F2937',
+  width: '100%', padding: '10px 14px', backgroundColor: '#292929',
   border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF',
   fontSize: 14, outline: 'none', boxSizing: 'border-box',
 };
@@ -20,8 +20,8 @@ const modalOverlay: React.CSSProperties = {
 };
 
 const modalBox: React.CSSProperties = {
-  backgroundColor: '#111827', borderRadius: 16, padding: 32,
-  width: '100%', maxWidth: 520, border: '1px solid #1F2937',
+  backgroundColor: '#161616', borderRadius: 16, padding: 32,
+  width: '100%', maxWidth: 520, border: '1px solid #292929',
   maxHeight: '85vh', overflowY: 'auto',
 };
 
@@ -163,11 +163,11 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
   if (!messages || messages.length === 0) {
     return (
       <div style={{ color: '#FFFFFF' }}>
-        <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', padding: 60, textAlign: 'center' }}>
+        <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', padding: 60, textAlign: 'center' }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>✉️</div>
           <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>No client messages yet.</div>
           <div style={{ color: '#6B7280', fontSize: 14, marginBottom: 24 }}>Click Compose to start a conversation.</div>
-          <button onClick={() => setShowCompose(true)} style={{ padding: '10px 24px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>✏️ Compose</button>
+          <button onClick={() => setShowCompose(true)} style={{ padding: '10px 24px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>✏️ Compose</button>
         </div>
         {showCompose && (
           <div style={modalOverlay} onClick={() => setShowCompose(false)}>
@@ -188,12 +188,12 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
 
   return (
     <div style={{ color: '#FFFFFF' }}>
-      <div style={{ backgroundColor: '#111827', borderRadius: 14, border: '1px solid #1F2937', overflow: 'hidden', display: 'flex', minHeight: 600 }}>
+      <div style={{ backgroundColor: '#161616', borderRadius: 14, border: '1px solid #292929', overflow: 'hidden', display: 'flex', minHeight: 600 }}>
         {/* Left: Thread List */}
-        <div style={{ width: '30%', borderRight: '1px solid #1F2937', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ padding: '16px', borderBottom: '1px solid #1F2937', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ width: '30%', borderRight: '1px solid #292929', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '16px', borderBottom: '1px solid #292929', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 14, fontWeight: 700 }}>Messages</span>
-            <button onClick={() => setShowCompose(true)} style={{ padding: '6px 12px', backgroundColor: '#F97316', border: 'none', borderRadius: 6, color: '#0A0F1E', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>✏️ Compose</button>
+            <button onClick={() => setShowCompose(true)} style={{ padding: '6px 12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 6, color: '#0A0A0A', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>✏️ Compose</button>
           </div>
           <div style={{ overflowY: 'auto', flex: 1 }}>
             {threads.map((thread) => {
@@ -205,11 +205,11 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
                 <div
                   key={thread.subject}
                   onClick={() => selectThread(thread.subject)}
-                  style={{ padding: '14px 16px', cursor: 'pointer', borderBottom: '1px solid #1F2937', backgroundColor: isSelected ? '#1F293780' : 'transparent', transition: 'background 0.15s' }}
+                  style={{ padding: '14px 16px', cursor: 'pointer', borderBottom: '1px solid #292929', backgroundColor: isSelected ? '#29292980' : 'transparent', transition: 'background 0.15s' }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: isSelected ? '#F97316' : '#FFFFFF', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: 8 }}>{thread.subject}</span>
-                    {thread.hasUnread && <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#F97316', flexShrink: 0 }} />}
+                    <span style={{ fontSize: 13, fontWeight: 700, color: isSelected ? '#FF6A00' : '#FFFFFF', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: 8 }}>{thread.subject}</span>
+                    {thread.hasUnread && <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#FF6A00', flexShrink: 0 }} />}
                   </div>
                   <div style={{ fontSize: 12, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: 4 }}>{preview || '—'}</div>
                   <div style={{ fontSize: 11, color: '#4B5563' }}>{senderName} • {lastMsg?.created_at ? new Date(lastMsg.created_at).toLocaleDateString() : ''}</div>
@@ -227,7 +227,7 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
             </div>
           ) : (
             <>
-              <div style={{ padding: '16px 24px', borderBottom: '1px solid #1F2937' }}>
+              <div style={{ padding: '16px 24px', borderBottom: '1px solid #292929' }}>
                 <span style={{ fontSize: 15, fontWeight: 700 }}>{selectedThread}</span>
                 <span style={{ marginLeft: 12, fontSize: 12, color: '#6B7280' }}>{selectedMessages.length} message{selectedMessages.length !== 1 ? 's' : ''}</span>
               </div>
@@ -240,17 +240,17 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
                     ? `${process.env.REACT_APP_SUPABASE_URL}/storage/v1/object/public/project-files/${msg.attachment_key}`
                     : null;
                   return (
-                    <div key={msg.id} style={{ backgroundColor: '#0D1321', borderRadius: 10, padding: 16, border: `1px solid ${isClient ? '#F9731630' : '#1F2937'}` }}>
+                    <div key={msg.id} style={{ backgroundColor: '#0D1321', borderRadius: 10, padding: 16, border: `1px solid ${isClient ? '#FF6A0030' : '#292929'}` }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <span style={{ fontSize: 13, fontWeight: 700 }}>{senderName}</span>
-                          {isClient && <span style={{ fontSize: 10, fontWeight: 700, backgroundColor: '#F9731620', color: '#F97316', border: '1px solid #F9731640', borderRadius: 4, padding: '2px 6px' }}>CLIENT</span>}
+                          {isClient && <span style={{ fontSize: 10, fontWeight: 700, backgroundColor: '#FF6A0020', color: '#FF6A00', border: '1px solid #FF6A0040', borderRadius: 4, padding: '2px 6px' }}>CLIENT</span>}
                         </div>
                         <span style={{ fontSize: 11, color: '#6B7280' }}>{new Date(msg.created_at).toLocaleString()}</span>
                       </div>
                       <p style={{ margin: 0, fontSize: 14, color: '#D1D5DB', lineHeight: 1.6 }}>{msg.message}</p>
                       {attachmentUrl && msg.attachment_name && (
-                        <a href={attachmentUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 12, padding: '8px 14px', backgroundColor: '#1F2937', border: '1px solid #374151', borderRadius: 8, textDecoration: 'none', color: '#9CA3AF', fontSize: 12 }}>
+                        <a href={attachmentUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 12, padding: '8px 14px', backgroundColor: '#292929', border: '1px solid #374151', borderRadius: 8, textDecoration: 'none', color: '#9CA3AF', fontSize: 12 }}>
                           <span>📎</span>
                           <span>{msg.attachment_name}</span>
                           {msg.attachment_type && <span style={{ fontSize: 10, backgroundColor: '#374151', padding: '2px 6px', borderRadius: 4 }}>{msg.attachment_type}</span>}
@@ -262,7 +262,7 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
                 <div ref={threadEndRef} />
               </div>
 
-              <div style={{ padding: '16px 24px', borderTop: '1px solid #1F2937' }}>
+              <div style={{ padding: '16px 24px', borderTop: '1px solid #292929' }}>
                 <div style={{ display: 'flex', gap: 10 }}>
                   <textarea
                     value={replyText}
@@ -272,7 +272,7 @@ export function ProjectClientMessagesTab({ projectId, isAdmin }: Props) {
                     rows={3}
                     style={{ ...inputStyle, resize: 'none', flex: 1, fontFamily: 'inherit' }}
                   />
-                  <button onClick={handleSendReply} disabled={sendingReply || !replyText.trim()} style={{ padding: '0 24px', backgroundColor: replyText.trim() ? '#F97316' : '#374151', border: 'none', borderRadius: 10, color: replyText.trim() ? '#0A0F1E' : '#6B7280', fontSize: 14, fontWeight: 800, cursor: replyText.trim() ? 'pointer' : 'not-allowed', minWidth: 80 }}>
+                  <button onClick={handleSendReply} disabled={sendingReply || !replyText.trim()} style={{ padding: '0 24px', backgroundColor: replyText.trim() ? '#FF6A00' : '#374151', border: 'none', borderRadius: 10, color: replyText.trim() ? '#0A0A0A' : '#6B7280', fontSize: 14, fontWeight: 800, cursor: replyText.trim() ? 'pointer' : 'not-allowed', minWidth: 80 }}>
                     {sendingReply ? '...' : 'Send'}
                   </button>
                 </div>
@@ -305,7 +305,7 @@ function ComposeModal({ composeSubject, setComposeSubject, composeBody, setCompo
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>New Message</h3>
-        <button onClick={onClose} style={{ backgroundColor: '#1F2937', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
+        <button onClick={onClose} style={{ backgroundColor: '#292929', border: 'none', borderRadius: 8, color: '#9CA3AF', fontSize: 16, cursor: 'pointer', padding: '4px 10px' }}>✕</button>
       </div>
       <div style={{ marginBottom: 16 }}>
         <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 8 }}>SUBJECT</label>
@@ -327,7 +327,7 @@ function ComposeModal({ composeSubject, setComposeSubject, composeBody, setCompo
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
         <button onClick={onClose} style={{ flex: 1, padding: '12px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 10, color: '#6B7280', fontSize: 14, cursor: 'pointer' }}>Cancel</button>
-        <button onClick={onSend} disabled={sendingCompose || !composeSubject.trim() || !composeBody.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#F97316', border: 'none', borderRadius: 10, color: '#0A0F1E', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
+        <button onClick={onSend} disabled={sendingCompose || !composeSubject.trim() || !composeBody.trim()} style={{ flex: 2, padding: '12px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 10, color: '#0A0A0A', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
           {sendingCompose ? 'Sending...' : 'Send Message'}
         </button>
       </div>

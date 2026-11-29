@@ -89,9 +89,9 @@ function timezoneLabel(timeZone: string): string {
 }
 
 const label: React.CSSProperties = { display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', letterSpacing: 2, marginBottom: 6 };
-const input: React.CSSProperties = { padding: '10px 12px', backgroundColor: '#0A0F1E', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 14, boxSizing: 'border-box' };
+const input: React.CSSProperties = { padding: '10px 12px', backgroundColor: '#0D0D0D', border: '1px solid #374151', borderRadius: 8, color: '#FFFFFF', fontSize: 14, boxSizing: 'border-box' };
 const secondaryBtn: React.CSSProperties = { padding: '10px 14px', backgroundColor: 'transparent', border: '1px solid #374151', borderRadius: 8, color: '#D1D5DB', fontSize: 13, fontWeight: 600, cursor: 'pointer' };
-const primaryBtn: React.CSSProperties = { padding: '10px 16px', backgroundColor: '#F97316', border: 'none', borderRadius: 8, color: '#0A0F1E', fontSize: 13, fontWeight: 800, cursor: 'pointer' };
+const primaryBtn: React.CSSProperties = { padding: '10px 16px', backgroundColor: '#FF6A00', border: 'none', borderRadius: 8, color: '#0A0A0A', fontSize: 13, fontWeight: 800, cursor: 'pointer' };
 
 export function DailyReportSettings({ projectId }: { projectId: string }) {
   const queryClient = useQueryClient();
@@ -337,19 +337,19 @@ export function DailyReportSettings({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div style={{ marginBottom: 20, padding: 16, backgroundColor: '#0D1321', border: '1px solid #1F2937', borderRadius: 10 }}>
-      <div style={{ ...label, color: '#F97316', marginBottom: 4 }}>AUTOMATIC DAILY REPORT</div>
+    <div style={{ marginBottom: 20, padding: 16, backgroundColor: '#0D1321', border: '1px solid #292929', borderRadius: 10 }}>
+      <div style={{ ...label, color: '#FF6A00', marginBottom: 4 }}>AUTOMATIC DAILY REPORT</div>
       <div style={{ fontSize: 13, color: '#9CA3AF', marginBottom: 16 }}>
         Emails a summary of that day's activity on this project, including who made each change. Nobody on site needs to fill anything in.
       </div>
 
       {/* Toggle */}
       <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', marginBottom: 16 }}>
-        <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} style={{ width: 18, height: 18, accentColor: '#F97316', cursor: 'pointer' }} />
+        <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} style={{ width: 18, height: 18, accentColor: '#FF6A00', cursor: 'pointer' }} />
         <span style={{ fontSize: 14, fontWeight: 600, color: '#FFFFFF' }}>Send automatic daily report</span>
       </label>
       <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', marginBottom: 16 }}>
-        <input type="checkbox" checked={exportEmailEnabled} onChange={(e) => setExportEmailEnabled(e.target.checked)} style={{ width: 18, height: 18, accentColor: '#F97316', cursor: 'pointer', marginTop: 1 }} />
+        <input type="checkbox" checked={exportEmailEnabled} onChange={(e) => setExportEmailEnabled(e.target.checked)} style={{ width: 18, height: 18, accentColor: '#FF6A00', cursor: 'pointer', marginTop: 1 }} />
         <span>
           <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#FFFFFF' }}>Email the project spreadsheet</span>
           <span style={{ display: 'block', fontSize: 12, color: '#6B7280', marginTop: 2 }}>
@@ -428,7 +428,7 @@ export function DailyReportSettings({ projectId }: { projectId: string }) {
           const name = isUser ? (r.profile?.full_name || 'Unknown user') : r.email;
           const detail = isUser ? (r.profile?.email || null) : 'External email';
           return (
-            <div key={r.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 12px', backgroundColor: '#111827', border: '1px solid #1F2937', borderRadius: 8 }}>
+            <div key={r.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 12px', backgroundColor: '#161616', border: '1px solid #292929', borderRadius: 8 }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
                 {detail
@@ -479,7 +479,7 @@ export function DailyReportSettings({ projectId }: { projectId: string }) {
       {recipientError && <div style={{ fontSize: 13, color: '#EF4444', marginBottom: 12 }}>{recipientError}</div>}
 
       {/* Test send */}
-      <div style={{ borderTop: '1px solid #1F2937', paddingTop: 14 }}>
+      <div style={{ borderTop: '1px solid #292929', paddingTop: 14 }}>
         <label style={label} htmlFor="daily-report-test-target">SEND A TEST REPORT TO</label>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <select
@@ -510,7 +510,7 @@ export function DailyReportSettings({ projectId }: { projectId: string }) {
       {testMessage && <div style={{ fontSize: 13, color: testMessage.ok ? '#22C55E' : '#EF4444', marginTop: 10 }}>{testMessage.text}</div>}
 
       {/* Spreadsheet email test: always to the signed-in user's login email only */}
-      <div style={{ borderTop: '1px solid #1F2937', paddingTop: 14, marginTop: 14 }}>
+      <div style={{ borderTop: '1px solid #292929', paddingTop: 14, marginTop: 14 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <button onClick={handleTestSpreadsheet} disabled={testingSheet || !loginEmail} style={{ ...secondaryBtn, opacity: testingSheet || !loginEmail ? 0.5 : 1 }}>
             {testingSheet ? 'Sending...' : `Send test spreadsheet to ${loginEmail ?? 'me'}`}

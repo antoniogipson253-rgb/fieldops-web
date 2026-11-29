@@ -106,7 +106,7 @@ export default function ChatPage() {
       {/* Header */}
       <div style={{
         padding: '16px 24px',
-        borderBottom: '1px solid #1F2937',
+        borderBottom: '1px solid #292929',
         backgroundColor: '#0D1321',
         display: 'flex',
         alignItems: 'center',
@@ -114,7 +114,7 @@ export default function ChatPage() {
       }}>
         <button
           onClick={() => navigate(`/projects/${projectId}`)}
-          style={{ backgroundColor: 'transparent', border: 'none', color: '#F97316', fontSize: 14, fontWeight: 600, cursor: 'pointer', padding: 0 }}
+          style={{ backgroundColor: 'transparent', border: 'none', color: '#FF6A00', fontSize: 14, fontWeight: 600, cursor: 'pointer', padding: 0 }}
         >
           ← Back
         </button>
@@ -151,13 +151,13 @@ export default function ChatPage() {
                   width: 32,
                   height: 32,
                   borderRadius: 16,
-                  backgroundColor: '#1F2937',
+                  backgroundColor: '#292929',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: 12,
                   fontWeight: 700,
-                  color: '#F97316',
+                  color: '#FF6A00',
                   flexShrink: 0,
                 }}>
                   {getInitials(author?.full_name)}
@@ -171,13 +171,13 @@ export default function ChatPage() {
                   </div>
                 )}
                 <div style={{
-                  backgroundColor: isMe ? '#F97316' : '#111827',
-                  color: isMe ? '#0A0F1E' : '#FFFFFF',
+                  backgroundColor: isMe ? '#FF6A00' : '#161616',
+                  color: isMe ? '#0A0A0A' : '#FFFFFF',
                   padding: '10px 14px',
                   borderRadius: isMe ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
                   fontSize: 14,
                   lineHeight: 1.5,
-                  border: isMe ? 'none' : '1px solid #1F2937',
+                  border: isMe ? 'none' : '1px solid #292929',
                 }}>
                   {msg.body}
                 </div>
@@ -200,7 +200,7 @@ export default function ChatPage() {
       {/* Message Input */}
       <div style={{
         padding: '16px 24px',
-        borderTop: '1px solid #1F2937',
+        borderTop: '1px solid #292929',
         backgroundColor: '#0D1321',
         display: 'flex',
         gap: 10,
@@ -214,8 +214,8 @@ export default function ChatPage() {
           style={{
             flex: 1,
             padding: '12px 16px',
-            backgroundColor: '#111827',
-            border: '1px solid #1F2937',
+            backgroundColor: '#161616',
+            border: '1px solid #292929',
             borderRadius: 12,
             color: '#FFFFFF',
             fontSize: 14,
@@ -227,10 +227,10 @@ export default function ChatPage() {
           disabled={!message.trim() || sending}
           style={{
             padding: '12px 24px',
-            backgroundColor: !message.trim() || sending ? '#374151' : '#F97316',
+            backgroundColor: !message.trim() || sending ? '#374151' : '#FF6A00',
             border: 'none',
             borderRadius: 12,
-            color: !message.trim() || sending ? '#6B7280' : '#0A0F1E',
+            color: !message.trim() || sending ? '#6B7280' : '#0A0A0A',
             fontSize: 14,
             fontWeight: 800,
             cursor: !message.trim() || sending ? 'not-allowed' : 'pointer',

@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase';
 import { useIsAdmin, useUserRole } from '../lib/useIsAdmin';
-import { colors, fonts, tint } from '../theme';
+import { colors, fonts, sidebar, tint } from '../theme';
 
 const BOTTOM_NAV_PATHS = ['/', '/projects', '/tasks', '/team', '/profile'];
 
@@ -90,7 +90,29 @@ export default function Sidebar() {
   const bottomItems = navItems.filter((item) => BOTTOM_NAV_PATHS.includes(item.path));
   const moreItems = navItems.filter((item) => !BOTTOM_NAV_PATHS.includes(item.path));
 
-  const signOutButton = (
+  // Two variants: the desktop sidebar is light, the mobile "More" sheet stays dark -- they
+  // can't share one styled button the way they used to when both were dark.
+  const signOutButtonLight = (
+    <button
+      type="button"
+      className="fo-btn"
+      onClick={() => supabase.auth.signOut()}
+      style={{
+        width: '100%',
+        padding: '9px 12px',
+        backgroundColor: 'transparent',
+        border: `1px solid ${sidebar.border}`,
+        borderRadius: 8,
+        color: sidebar.text,
+        fontSize: 13,
+        fontWeight: 600,
+        cursor: 'pointer',
+      }}
+    >
+      Sign Out
+    </button>
+  );
+  const signOutButtonDark = (
     <button
       type="button"
       className="fo-btn"
@@ -120,8 +142,8 @@ export default function Sidebar() {
           width: 220,
           height: '100vh',
           flexShrink: 0,
-          backgroundColor: colors.bg,
-          borderRight: `1px solid ${colors.border}`,
+          backgroundColor: sidebar.bg,
+          borderRight: `1px solid ${sidebar.border}`,
           display: 'flex',
           flexDirection: 'column',
           position: 'sticky',
@@ -137,7 +159,7 @@ export default function Sidebar() {
               fontWeight: 700,
               letterSpacing: '0.05em',
               lineHeight: 1,
-              color: colors.text,
+              color: sidebar.wordmark,
               whiteSpace: 'nowrap',
             }}
           >
@@ -165,7 +187,7 @@ export default function Sidebar() {
         </nav>
 
         {/* User block */}
-        <div style={{ borderTop: `1px solid ${colors.border}`, padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ borderTop: `1px solid ${sidebar.border}`, padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
             <div
               aria-hidden="true"
@@ -175,7 +197,7 @@ export default function Sidebar() {
                 borderRadius: '50%',
                 flexShrink: 0,
                 backgroundColor: tint(colors.accent, 0.18),
-                color: colors.accent,
+                color: sidebar.wordmark,
                 fontFamily: fonts.ui,
                 fontSize: 11,
                 fontWeight: 600,
@@ -187,15 +209,15 @@ export default function Sidebar() {
               {userName ? initialsFor(userName) : ''}
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 500, color: colors.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 500, color: sidebar.wordmark, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {userName}
               </div>
-              <div style={{ fontFamily: fonts.ui, fontSize: 11, color: colors.text3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontFamily: fonts.ui, fontSize: 11, color: sidebar.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {roleLabel}
               </div>
             </div>
           </div>
-          {signOutButton}
+          {signOutButtonLight}
         </div>
       </div>
 
@@ -309,7 +331,7 @@ export default function Sidebar() {
               })}
             </div>
             <div style={{ padding: '8px 4px 0' }}>
-              {signOutButton}
+              {signOutButtonDark}
             </div>
           </div>
         </div>
