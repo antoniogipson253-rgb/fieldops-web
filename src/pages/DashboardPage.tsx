@@ -204,6 +204,18 @@ function ProjectMap({ projects, projectProgress }: { projects: any[]; projectPro
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mappedProjects.length]);
 
+  // Leaflet caches its canvas size at creation time. The container itself is already fluid
+  // (no fixed width), but without this the tiles stay the old size and leave blank space when
+  // the surrounding grid column gets wider (e.g. the page-width fix landing on a wide monitor).
+  useEffect(() => {
+    if (!mapRef.current) return;
+    const observer = new ResizeObserver(() => {
+      mapInstanceRef.current?.invalidateSize();
+    });
+    observer.observe(mapRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   if (mappedProjects.length === 0) return null;
 
   return (

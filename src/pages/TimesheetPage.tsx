@@ -184,7 +184,7 @@ export default function TimesheetPage() {
   const td: React.CSSProperties = { padding: '10px 14px', fontSize: 13, color: colors.text2, whiteSpace: 'nowrap' };
 
   return (
-    <div style={{ padding: isMobile ? 16 : 32, color: colors.text, maxWidth: 1100 }}>
+    <div style={{ padding: isMobile ? 16 : 32, color: colors.text }}>
       <PageHeader
         title="Timesheet Viewer"
         subtitle="Review hours worked by your team for any week"

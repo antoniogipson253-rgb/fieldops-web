@@ -282,7 +282,7 @@ export default function ProfilePage() {
   const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '14px 0', borderTop: `1px solid ${colors.border}` };
 
   return (
-    <div style={{ padding: isMobile ? 16 : 32, color: colors.text, maxWidth: 1080 }}>
+    <div style={{ padding: isMobile ? 16 : 32, color: colors.text, maxWidth: 1080, margin: '0 auto' }}>
       <PageHeader title="Settings & Profile" subtitle="Your account, security and company in one place" />
 
       {isLoading || !currentUser ? (

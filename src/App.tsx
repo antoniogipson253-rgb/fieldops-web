@@ -210,9 +210,15 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <main style={{ flex: 1, minWidth: 0, overflowY: 'auto', paddingBottom: 'env(safe-area-inset-bottom)' }}
         className="app-main">
-        <TrialGuard>
-          {children}
-        </TrialGuard>
+        {/* Single global width rule: fills everything right of the sidebar, capped at 1920px and
+            centered above that so content never stretches absurdly on an ultrawide monitor. Pages
+            that want to stay narrower (Settings/Profile, Chat) set their own smaller maxWidth
+            inside this -- margin:auto here still centers them once their own width kicks in. */}
+        <div style={{ maxWidth: 1920, margin: '0 auto' }}>
+          <TrialGuard>
+            {children}
+          </TrialGuard>
+        </div>
       </main>
       <style>{`
         /* Desktop: let the window scroll the page so sticky panels (project folder list) stay in view.

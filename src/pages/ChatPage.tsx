@@ -103,29 +103,31 @@ export default function ChatPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', color: '#FFFFFF' }}>
-      {/* Header */}
+      {/* Header -- bar spans edge to edge, its content stays in the same centered column as
+          the messages and input below it, so the whole chat reads as one narrow conversation
+          even on a very wide screen. */}
       <div style={{
         padding: '16px 24px',
         borderBottom: '1px solid #292929',
         backgroundColor: '#0D1321',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 16,
       }}>
-        <button
-          onClick={() => navigate(`/projects/${projectId}`)}
-          style={{ backgroundColor: 'transparent', border: 'none', color: '#FF6A00', fontSize: 14, fontWeight: 600, cursor: 'pointer', padding: 0 }}
-        >
-          ← Back
-        </button>
-        <div>
-          <div style={{ fontSize: 16, fontWeight: 700 }}>💬 {project?.name}</div>
-          <div style={{ fontSize: 12, color: '#6B7280' }}>Project Chat</div>
+        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 16 }}>
+          <button
+            onClick={() => navigate(`/projects/${projectId}`)}
+            style={{ backgroundColor: 'transparent', border: 'none', color: '#FF6A00', fontSize: 14, fontWeight: 600, cursor: 'pointer', padding: 0 }}
+          >
+            ← Back
+          </button>
+          <div>
+            <div style={{ fontSize: 16, fontWeight: 700 }}>💬 {project?.name}</div>
+            <div style={{ fontSize: 12, color: '#6B7280' }}>Project Chat</div>
+          </div>
         </div>
       </div>
 
       {/* Messages */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ flex: 1, overflowY: 'auto', padding: 24 }}>
+      <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {messages?.length === 0 && (
           <div style={{ textAlign: 'center', padding: 40, color: '#4B5563' }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
@@ -196,48 +198,49 @@ export default function ChatPage() {
         })}
         <div ref={messagesEndRef} />
       </div>
+      </div>
 
-      {/* Message Input */}
+      {/* Message Input -- same full-width bar / centered inner column pattern as the header. */}
       <div style={{
         padding: '16px 24px',
         borderTop: '1px solid #292929',
         backgroundColor: '#0D1321',
-        display: 'flex',
-        gap: 10,
       }}>
-        <input
-          type="text"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
-          placeholder="Type a message..."
-          style={{
-            flex: 1,
-            padding: '12px 16px',
-            backgroundColor: '#161616',
-            border: '1px solid #292929',
-            borderRadius: 12,
-            color: '#FFFFFF',
-            fontSize: 14,
-            outline: 'none',
-          }}
-        />
-        <button
-          onClick={handleSend}
-          disabled={!message.trim() || sending}
-          style={{
-            padding: '12px 24px',
-            backgroundColor: !message.trim() || sending ? '#374151' : '#FF6A00',
-            border: 'none',
-            borderRadius: 12,
-            color: !message.trim() || sending ? '#6B7280' : '#0A0A0A',
-            fontSize: 14,
-            fontWeight: 800,
-            cursor: !message.trim() || sending ? 'not-allowed' : 'pointer',
-          }}
-        >
-          Send
-        </button>
+        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', gap: 10 }}>
+          <input
+            type="text"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
+            placeholder="Type a message..."
+            style={{
+              flex: 1,
+              padding: '12px 16px',
+              backgroundColor: '#161616',
+              border: '1px solid #292929',
+              borderRadius: 12,
+              color: '#FFFFFF',
+              fontSize: 14,
+              outline: 'none',
+            }}
+          />
+          <button
+            onClick={handleSend}
+            disabled={!message.trim() || sending}
+            style={{
+              padding: '12px 24px',
+              backgroundColor: !message.trim() || sending ? '#374151' : '#FF6A00',
+              border: 'none',
+              borderRadius: 12,
+              color: !message.trim() || sending ? '#6B7280' : '#0A0A0A',
+              fontSize: 14,
+              fontWeight: 800,
+              cursor: !message.trim() || sending ? 'not-allowed' : 'pointer',
+            }}
+          >
+            Send
+          </button>
+        </div>
       </div>
     </div>
   );

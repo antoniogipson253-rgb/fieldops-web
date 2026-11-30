@@ -228,7 +228,7 @@ export default function ProjectsPage() {
 
       {/* Projects grid */}
       {isLoading ? (
-        <div role="status" aria-label="Loading projects" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
+        <div role="status" aria-label="Loading projects" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
           {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} height={196} radius={12} />)}
         </div>
       ) : (filtered?.length ?? 0) === 0 ? (
@@ -245,7 +245,7 @@ export default function ProjectsPage() {
           />
         )
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
           {filtered?.map((project) => {
             const counts = taskCounts?.[project.id];
             const pct = counts && counts.total > 0 ? Math.round((counts.completed / counts.total) * 100) : 0;
