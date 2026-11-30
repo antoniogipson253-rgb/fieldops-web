@@ -25,17 +25,27 @@ export default function AuthShell({
   return (
     <div className="fo-auth">
       <aside className="fo-auth-brand">
-        <div className="fo-auth-wordmark">
-          <span>FieldOps Pro</span>
-          <span className="fo-auth-wordmark-bar" aria-hidden="true" />
-        </div>
-        <div className="fo-auth-hero">
-          <p className="fo-auth-headline">
-            {AUTH_HEADLINE.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </p>
-          <p className="fo-auth-tagline">{AUTH_TAGLINE}</p>
+        {/* Two stacked background layers, not a clipped element's ::after -- clip-path clips
+            pseudo-elements too, so a crisp inset stripe needs its own separate shape underneath
+            the light panel, not a border/shadow drawn on the panel itself. */}
+        <div className="fo-auth-brand-accent" aria-hidden="true" />
+        <div className="fo-auth-brand-panel" aria-hidden="true" />
+        <div className="fo-auth-brand-content">
+          <div className="fo-auth-wordmark">
+            <span>
+              <span className="fo-auth-wordmark-field">FieldOps</span>
+              <span className="fo-auth-wordmark-pro"> Pro</span>
+            </span>
+            <span className="fo-auth-wordmark-bar" aria-hidden="true" />
+          </div>
+          <div className="fo-auth-hero">
+            <p className="fo-auth-headline">
+              {AUTH_HEADLINE.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+            <p className="fo-auth-tagline">{AUTH_TAGLINE}</p>
+          </div>
         </div>
       </aside>
       <main className="fo-auth-main">

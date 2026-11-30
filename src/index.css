@@ -666,9 +666,28 @@ button.fo-row {
   color: var(--text);
 }
 .fo-auth-brand {
+  position: relative;
+  min-width: 0;
+}
+/* Accent layer: the full diagonal shape, solid orange. Sits underneath the light panel, which
+   is inset by 4px along the diagonal's x-coordinates -- the sliver that peeks out past the
+   panel's edge is the stripe. Both layers are vector clip-paths, so the stripe stays crisp
+   (no blur, no raster scaling) at any window size. */
+.fo-auth-brand-accent {
+  position: absolute;
+  inset: 0;
   background-color: var(--accent);
-  color: var(--on-accent);
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+.fo-auth-brand-panel {
+  position: absolute;
+  inset: 0;
+  background-color: #F3F4F6;
+  clip-path: polygon(0 0, calc(100% - 4px) 0, calc(86% - 4px) 100%, 0 100%);
+}
+.fo-auth-brand-content {
+  position: relative; /* paints above the two absolute background layers by DOM order */
+  height: 100%;
   padding: 44px 56px 52px;
   display: flex;
   flex-direction: column;
@@ -687,15 +706,16 @@ button.fo-row {
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--on-accent);
   white-space: nowrap;
 }
+.fo-auth-wordmark-field { color: #0A0A0A; }
+.fo-auth-wordmark-pro { color: var(--accent); }
 .fo-auth-wordmark-bar {
   display: block;
   width: 36px;
   height: 4px;
   border-radius: 2px;
-  background-color: var(--on-accent);
+  background-color: var(--accent);
 }
 .fo-auth-hero {
   padding-right: 16%;
@@ -709,13 +729,16 @@ button.fo-row {
   line-height: 0.98;
   letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: var(--on-accent);
+  color: #0A0A0A;
+}
+.fo-auth-headline span:last-child {
+  color: var(--accent);
 }
 .fo-auth-tagline {
   margin-top: 18px;
   font-size: 15px;
-  font-weight: 600;
-  color: var(--on-accent);
+  font-weight: 400;
+  color: #374151;
 }
 .fo-auth-main {
   display: flex;
@@ -879,25 +902,36 @@ button.fo-auth-link {
   .fo-auth-headline {
     font-size: clamp(44px, 4.6vw, 72px);
   }
-  .fo-auth-brand {
+  .fo-auth-brand-content {
     padding-top: 32px;
     padding-bottom: 36px;
   }
 }
 
-/* Phone and narrow tablet: slim orange band, then the form */
+/* Phone and narrow tablet: slim light band with an accent bottom border, then the form.
+   No diagonal -- the two background layers are hidden and the band's own background/border
+   do the work instead. */
 @media (max-width: 899.98px) {
   .fo-auth {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
+  .fo-auth-brand-accent,
+  .fo-auth-brand-panel {
+    display: none;
+  }
   .fo-auth-brand {
-    clip-path: none;
+    background-color: #F3F4F6;
+    border-bottom: 3px solid var(--accent);
     height: 72px;
+  }
+  .fo-auth-brand-content {
+    height: 100%;
     padding: 0 16px;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
+    gap: 32px;
   }
   .fo-auth-wordmark {
     font-size: 22px;
